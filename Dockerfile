@@ -1,19 +1,51 @@
+FROM python:3.12-slim-bookworm
+
+# 安装 JDK 8 (Eclipse Temurin)
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        wget \
+        ca-certificates \
+        gnupg \
+        lsb-release && \
+    # 添加 Eclipse Temurin GPG 密钥
+    wget -qO - https://packages.adoptium.net/artifactory/api/gpg/key/public | \
+    gpg --dearmor -o /usr/share/keyrings/adoptium.gpg && \
+    # 添加 APT 源
+    echo "deb [signed-by=/usr/share/keyrings/adoptium.gpg] \
+    https://packages.adoptium.net/artifactory/deb \
+    $(awk -F= '/^VERSION_CODENAME/{print$2}' /etc/os-release) main" | \
+    tee /etc/apt/sources.list.d/adoptium.list && \
+    # 安装 JDK 8
+    apt-get update && \
+    apt-get install -y --no-install-recommends temurin-8-jdk && \
+    # 清理
+    apt-get purge -y --auto-remove wget gnupg lsb-release && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+
+# 设置环境变量（路径根据实际安装情况调整，amd64 架构通常如下）
+ENV JAVA_HOME=/usr/lib/jvm/$(ls /usr/lib/jvm/ | grep temurin-8)
+ENV PATH="${JAVA_HOME}/bin:${PATH}"
+
+# 验证
+RUN java -version && javac -version
+
 #claude code 
-FROM ubuntu:24.04
+#FROM ubuntu:24.04
 
-ARG CLAUDE_VERSION=2.1.205
+#ARG CLAUDE_VERSION=2.1.205
 
-ENV PATH="/root/.local/bin:${PATH}"
-ENV ANTHROPIC_BASE_URL=${ANTHROPIC_BASE_URL:-https://tokens.longshine.com}
-ENV ANTHROPIC_MODEL=${ANTHROPIC_MODEL:-qwen3.7-max}
-ENV ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+#ENV PATH="/root/.local/bin:${PATH}"
+#ENV ANTHROPIC_BASE_URL=${ANTHROPIC_BASE_URL:-https://tokens.longshine.com}
+#ENV ANTHROPIC_MODEL=${ANTHROPIC_MODEL:-qwen3.7-max}
+#ENV ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
 
-RUN uname -a && apt update && apt install -y  \
-    ca-certificates curl git unzip jq \
-    && curl -fsSL https://claude.ai/install.sh | bash \
-    && curl -fsSL -o /tmp/claude "https://downloads.claude.ai/claude-code-releases/${CLAUDE_VERSION}/linux-arm64/claude" \
-    && chmod 755 /tmp/claude \
-    && rm -rf /var/lib/apt/lists/* 
+#RUN uname -a && apt update && apt install -y  \
+#    ca-certificates curl git unzip jq \
+#    && curl -fsSL https://claude.ai/install.sh | bash \
+#    && curl -fsSL -o /tmp/claude "https://downloads.claude.ai/claude-code-releases/${CLAUDE_VERSION}/linux-arm64/claude" \
+#    && chmod 755 /tmp/claude \
+#    && rm -rf /var/lib/apt/lists/* 
 
 
 #FROM ubuntu
