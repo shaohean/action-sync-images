@@ -1,4 +1,4 @@
-#claude code 
+#c2laude code 
 FROM ubuntu:24.04
 RUN cd /root && apt update && apt install -y curl && curl https://dl.rockylinux.org/pub/rocky/9/images/x86_64/Rocky-9-WSL-Base.latest.x86_64.wsl -o Rocky-9-WSL-Base.latest.x86_64.wsl 
 WORKDIR /root
