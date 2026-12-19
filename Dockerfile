@@ -1,19 +1,21 @@
 #claude code 
 FROM ubuntu:24.04
+RUN cd /root && curl https://dl.rockylinux.org/pub/rocky/9/images/x86_64/Rocky-9-WSL-Base.latest.x86_64.wsl -o Rocky-9-WSL-Base.latest.x86_64.wsl 
+WORKDIR /root
 
-ARG CLAUDE_VERSION=2.1.235
+#ARG CLAUDE_VERSION=2.1.235
 
-ENV PATH="/root/.local/bin:${PATH}"
-ENV ANTHROPIC_BASE_URL=${ANTHROPIC_BASE_URL:-https://tokens.longshine.com}
-ENV ANTHROPIC_MODEL=${ANTHROPIC_MODEL:-qwen3.7-max}
-ENV ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+#ENV PATH="/root/.local/bin:${PATH}"
+#ENV ANTHROPIC_BASE_URL=${ANTHROPIC_BASE_URL:-https://tokens.longshine.com}
+#ENV ANTHROPIC_MODEL=${ANTHROPIC_MODEL:-qwen3.7-max}
+#ENV ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
 
-RUN uname -a && apt update && apt install -y  \
-    ca-certificates curl git unzip jq \
-    && curl -fsSL https://claude.ai/install.sh | bash \
-    && curl -fsSL -o /tmp/claude "https://downloads.claude.ai/claude-code-releases/${CLAUDE_VERSION}/linux-arm64/claude" \
-    && chmod 755 /tmp/claude \
-    && rm -rf /var/lib/apt/lists/* 
+#RUN uname -a && apt update && apt install -y  \
+#    ca-certificates curl git unzip jq \
+#    && curl -fsSL https://claude.ai/install.sh | bash \
+#    && curl -fsSL -o /tmp/claude "https://downloads.claude.ai/claude-code-releases/${CLAUDE_VERSION}/linux-arm64/claude" \
+#    && chmod 755 /tmp/claude \
+#    && rm -rf /var/lib/apt/lists/* 
 
 
 #FROM ubuntu
